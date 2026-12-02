@@ -284,7 +284,9 @@ Rectangle {
             console.log("Selected folder:", fileShufflerDialog.folder)
             var output = fileShufflerGui.run_file_shuffler_program(fileShufflerDialog.folder)
             fileShufflerView.runLog += output + "\n"
-            fileShufflerView.ranShuffle = true
+           fileShufflerView.ranShuffle =
+    output.indexOf("SUCCESS: File shuffling completed.") !== -1
+    && output.indexOf("ERROR:") === -1
         }
 
         onRejected: {

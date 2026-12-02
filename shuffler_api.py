@@ -19,21 +19,26 @@ class ShufflerAPI(QObject):
     def __init__(self):
         super().__init__()
 
+        # Updated by Tonika Devi Avanigadda
+    # SE 640 - Engineering Ticket #76
+    # Cross-platform GUI integration
+
     @Slot()
     def launch_file_shuffler_gui(self):
-        # Launch the file shuffler GUI program
-        file_shuffler_path = Path(__file__).resolve().parent / "file-shuffler/file-shuffler-gui.py"
-        subprocess.Popen(["python", str(file_shuffler_path)])
+        file_shuffler_path = (
+            Path(__file__).resolve().parent
+            / "file-shuffler"
+            / "file-shuffler-gui.py"
+        )
+
+        subprocess.Popen([
+            sys.executable,
+            str(file_shuffler_path)
+        ])
 
     @Slot(str, result=str)
     def run_file_shuffler_program(self, path):
-        # Need to parse the path as the FolderDialog appends file:// in front of the selection
-        path = path.replace("file://", "")
-        if path.startswith("/C:"):
-            path = 'C' + path[2:]
-
-        response = run_file_shuffler.main(path)
-        return response
+        return run_file_shuffler.main(path)
 
         # Adding Synthetic Data and Live Data Logic (Row 327 to 355) as part of Ticket 186
 
